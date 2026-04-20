@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>U-Link 留联 | Student Relocation Support</title>
+  <meta name="description" content="U-Link is a trust-based peer support platform for Chinese students moving to the UK, launching first in London." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0A2463;
+      --blue: #3E64FF;
+      --blue-soft: #EAF0FF;
+      --ink: #121212;
+      --text-soft: rgba(18,18,18,.72);
+      --text-faint: rgba(255,255,255,.78);
+      --white: #FFFFFF;
+      --mist: #F7F9FC;
+      --line: rgba(10,36,99,.10);
+      --shadow: 0 16px 42px rgba(10,36,99,.10);
+      --shadow-lg: 0 28px 72px rgba(10,36,99,.18);
+      --r-xl: 28px;
+      --r-lg: 22px;
+      --r-md: 16px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #ffffff 0%, #fbfcff 100%);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    .cn { font-family: 'Noto Sans SC', sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    .container {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .section { padding: 88px 0; }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 32px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 12px;
+      font-size: clamp(30px, 4.2vw, 46px);
+      line-height: 1.08;
+      letter-spacing: -.04em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--text-soft);
+      font-size: 17px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(62,100,255,.10);
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,.90);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(10,36,99,.08);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .brand-en {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -.04em;
+    }
+
+    .brand-cn {
+      font-size: 14px;
+      color: var(--text-soft);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-soft);
+    }
+
+    .nav-links a:hover { color: var(--navy); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(18,18,18,.10);
+      background: var(--white);
+      min-width: 170px;
+    }
+
+    .lang-switch strong {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .lang-switch span {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 14px 20px;
+      border-radius: 16px;
+      font-size: 15px;
+      font-weight: 700;
+      transition: .18s ease;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+      box-shadow: 0 14px 28px rgba(62,100,255,.24);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--navy);
+      border-color: rgba(10,36,99,.16);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 86% 12%, rgba(62,100,255,.26), transparent 22%),
+        radial-gradient(circle at 10% 84%, rgba(255,255,255,.08), transparent 16%),
+        linear-gradient(135deg, rgba(10,36,99,.98), rgba(10,36,99,.84));
+    }
+
+    .hero-orb,
+    .hero-orb-2 {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(8px);
+      pointer-events: none;
+      animation: float 9s ease-in-out infinite;
+    }
+
+    .hero-orb {
+      width: 340px;
+      height: 340px;
+      right: -120px;
+      top: -80px;
+      background: rgba(62,100,255,.18);
+    }
+
+    .hero-orb-2 {
+      width: 240px;
+      height: 240px;
+      left: -80px;
+      bottom: -120px;
+      background: rgba(255,255,255,.06);
+      animation-delay: 1.2s;
+    }
+
+    @keyframes float {
+      50% { transform: translateY(12px) translateX(-8px); }
+    }
+
+    .hero-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      gap: 32px;
+      align-items: center;
+      min-height: calc(100vh - 76px);
+      padding: 56px 0 52px;
+    }
+
+    .hero-copy h1 {
+      margin: 0 0 14px;
+      font-size: clamp(46px, 7vw, 76px);
+      line-height: .95;
+      letter-spacing: -.05em;
+      max-width: 700px;
+    }
+
+    .hero-copy .subhead {
+      margin: 0 0 8px;
+      font-size: clamp(18px, 2vw, 22px);
+      font-weight: 500;
+      color: rgba(255,255,255,.92);
+      max-width: 520px;
+    }
+
+    .hero-copy .subhead-cn {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: rgba(255,255,255,.74);
+    }
+
+    .hero-note {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      color: rgba(255,255,255,.86);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .role-chooser {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 620px;
+    }
+
+    .role-card {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 10px 24px rgba(0,0,0,.10);
+      transition: .18s ease;
+      text-align: left;
+      color: var(--white);
+    }
+
+    .role-card:hover,
+    .role-card.active {
+      transform: translateY(-3px);
+      background: rgba(255,255,255,.11);
+      border-color: rgba(255,255,255,.22);
+    }
+
+    .role-card h3 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      line-height: 1.08;
+    }
+
+    .role-card p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: rgba(255,255,255,.78);
+    }
+
+    .role-card .micro-cn {
+      display: block;
+      margin-top: 6px;
+      font-size: 12px;
+      color: rgba(255,255,255,.64);
+    }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .preview-shell {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 30px;
+      padding: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .preview-card {
+      background: rgba(255,255,255,.98);
+      color: var(--ink);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .preview-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .preview-top h3 {
+      margin: 0 0 4px;
+      font-size: 24px;
+      line-height: 1.08;
+      letter-spacing: -.03em;
+    }
+
+    .preview-top p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-soft);
+      max-width: 320px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+
+    .role-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .role-tab {
+      min-height: 46px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--text-soft);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .18s ease;
+    }
+
+    .role-tab.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: transparent;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--mist);
+    }
+
+    .field strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--navy);
+    }
+
+    .field span {
+      font-size: 14px;
+      color: var(--text-soft);
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    .preview-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .preview-actions .btn { min-width: 180px; }
+
+    .problem-grid,
+    .services-grid,
+    .trust-grid,
+    .footer-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .problem-grid { grid-template-columns: repeat(3,1fr); }
+    .services-grid {
+      grid-template-columns: 1.2fr .8fr;
+      grid-template-rows: auto auto;
+      align-items: stretch;
+    }
+    .services-grid > .featured { grid-column: 1; grid-row: 1 / span 2; }
+    .services-grid > .compact-one { grid-column: 2; grid-row: 1; }
+    .services-grid > .compact-two { grid-column: 2; grid-row: 2; }
+    .trust-grid { grid-template-columns: repeat(4,1fr); }
+    .footer-grid { grid-template-columns: 1.2fr .9fr .9fr; }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--r-xl);
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(10,36,99,.05);
+      transition: .18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 42px rgba(10,36,99,.08);
+      border-color: rgba(62,100,255,.20);
+    }
+
+    .problem-card h3,
+    .service-card h3,
+    .trust-card h3,
+    .flow-step h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      line-height: 1.1;
+      letter-spacing: -.03em;
+    }
+
+    .problem-card p,
+    .service-card p,
+    .trust-card p,
+    .flow-step p,
+    .footer-col p {
+      margin: 0;
+      color: var(--text-soft);
+      font-size: 15px;
+    }
+
+    .problem-card .num {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: var(--white);
+      background: var(--navy);
+      margin-bottom: 16px;
+    }
+
+    .service-card.featured {
+      padding: 0;
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: 250px 1fr;
+    }
+
+    .service-hero {
+      position: relative;
+      background:
+        linear-gradient(135deg, rgba(10,36,99,.96), rgba(62,100,255,.88));
+      padding: 24px;
+      color: var(--white);
+      overflow: hidden;
+    }
+
+    .service-hero .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.14);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .service-hero h3 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      line-height: 1.02;
+      letter-spacing: -.04em;
+      max-width: 360px;
+    }
+
+    .service-hero p {
+      color: rgba(255,255,255,.84);
+      max-width: 350px;
+    }
+
+    .service-visual {
+      position: absolute;
+      right: 22px;
+      bottom: 22px;
+      width: 200px;
+      height: 120px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.16);
+      padding: 14px;
+      display: grid;
+      align-content: center;
+      gap: 10px;
+    }
+
+    .service-visual .line {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.92);
+    }
+
+    .service-visual .line.short { width: 52%; }
+    .service-visual .line.medium { width: 76%; }
+    .service-visual .line.tiny { width: 34%; }
+
+    .service-body { padding: 24px; }
+
+    .service-list {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 20px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .service-list li {
+      display: flex;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-soft);
+    }
+
+    .service-list li::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--blue);
+      margin-top: 7px;
+      flex: 0 0 auto;
+    }
+
+    .service-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .micro-cn {
+      font-size: 12px;
+      color: rgba(18,18,18,.54);
+    }
+
+    .media-thumb {
+      height: 168px;
+      border-radius: 18px;
+      overflow: hidden;
+      margin: -6px 0 18px;
+      position: relative;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg,#dce6ff,#f7faff);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+
+    .media-thumb svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .service-card.compact {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      min-height: 100%;
+    }
+
+    .trust-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(10,36,99,.12), rgba(62,100,255,.14));
+      color: var(--navy);
+      margin-bottom: 18px;
+    }
+
+    .trust-icon svg {
+      width: 28px;
+      height: 28px;
+      stroke: currentColor;
+      stroke-width: 1.9;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .trust-card .note {
+      display: block;
+      margin-top: 12px;
+      font-size: 12px;
+      color: rgba(18,18,18,.56);
+      font-weight: 500;
+    }
+
+    .flow-strip {
+      background: linear-gradient(180deg,#f7faff 0%,#ffffff 100%);
+      border-top: 1px solid rgba(10,36,99,.08);
+      border-bottom: 1px solid rgba(10,36,99,.08);
+    }
+
+    .flow-line {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .flow-step {
+      position: relative;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 10px 28px rgba(10,36,99,.04);
+    }
+
+    .flow-step:not(:last-child)::after {
+      display: none;
+    }
+
+    .flow-step .step-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: var(--white);
+      background: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .accordion {
+      display: grid;
+      gap: 14px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--white);
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(10,36,99,.04);
+    }
+
+    .faq-btn {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: 0;
+      padding: 20px 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .faq-btn strong {
+      font-size: 17px;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .faq-btn span {
+      font-size: 28px;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .25s ease, padding .25s ease;
+      padding: 0 22px;
+    }
+
+    .faq-item.open .faq-body {
+      max-height: 220px;
+      padding: 0 22px 20px;
+    }
+
+    .faq-body p {
+      margin: 0;
+      color: var(--text-soft);
+      font-size: 15px;
+    }
+
+    .cta-band {
+      color: var(--white);
+      background:
+        radial-gradient(circle at 84% 16%, rgba(62,100,255,.24), transparent 22%),
+        linear-gradient(135deg, rgba(10,36,99,.98), rgba(10,36,99,.88));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-inner {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .cta-inner h2 {
+      margin: 0 0 14px;
+      font-size: clamp(34px, 5vw, 52px);
+      line-height: 1.04;
+      letter-spacing: -.04em;
+    }
+
+    .cta-inner p {
+      margin: 0 auto 12px;
+      max-width: 660px;
+      font-size: 18px;
+      color: rgba(255,255,255,.82);
+    }
+
+    .cta-inner .cn {
+      display: block;
+      margin-bottom: 26px;
+      color: rgba(255,255,255,.72);
+      font-size: 15px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .site-footer {
+      background: #0b1739;
+      color: rgba(255,255,255,.92);
+      padding: 32px 0 24px;
+    }
+
+    .footer-col .brand-en { color: var(--white); }
+    .footer-col .brand-cn { color: rgba(255,255,255,.68); }
+    .footer-col p,
+    .footer-col a,
+    .footer-legal {
+      color: rgba(255,255,255,.72);
+      font-size: 14px;
+    }
+
+    .footer-col strong {
+      display: block;
+      margin-bottom: 10px;
+      color: rgba(255,255,255,.94);
+      font-size: 13px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 10px;
+    }
+
+    .footer-legal {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.10);
+      color: rgba(255,255,255,.56);
+      font-size: 13px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1100px) {
+      .hero-inner,
+      .problem-grid,
+      .services-grid,
+      .trust-grid,
+      .footer-grid,
+      .flow-line,
+      .field-grid { grid-template-columns: 1fr; }
+      .hero-inner { min-height: auto; padding: 54px 0; }
+      .nav-links { display: none; }
+      .nav { flex-wrap: wrap; padding: 12px 0; }
+      .nav-actions { width: 100%; justify-content: flex-end; }
+      .role-chooser { max-width: none; }
+      .flow-step:not(:last-child)::after { display: none; }
+    }
+
+    @media (max-width: 760px) {
+      .container { width: min(var(--max), calc(100% - 24px)); }
+      .section { padding: 64px 0; }
+      .lang-switch { display: none; }
+      .nav-actions { width: 100%; }
+      .nav-actions .btn { width: 100%; }
+      .hero-copy h1 { font-size: 42px; }
+      .role-chooser,
+      .cta-buttons,
+      .footer-grid,
+      .trust-grid,
+      .flow-line,
+      .problem-grid,
+      .field-grid { grid-template-columns: 1fr; }
+      .btn,
+      .role-card,
+      .role-tab,
+      .preview-actions .btn { width: 100%; }
+      .preview-card,
+      .card,
+      .flow-step { padding: 20px; }
+      .site-header .nav { min-height: auto; }
+      .preview-top { flex-direction: column; align-items: flex-start; }
+      .preview-actions { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#top" class="brand" aria-label="U-Link 留联 home">
+        <span class="brand-en">U-Link</span>
+        <span class="brand-cn cn">留联</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#problems">Problems We Solve</a>
+        <a href="#services">Services</a>
+        <a href="#trust">Trust &amp; Safety</a>
+        <a href="#flow">How It Works</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switch" aria-label="Language selector demo">
+          <strong>Language: English ▾</strong>
+          <span>Future product feature | Demo defaults to English</span>
+        </div>
+        <a class="btn btn-primary" href="#cta">Get Early Access</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-orb"></div>
+      <div class="hero-orb-2"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy reveal visible">
+          <div class="chip">For Chinese students moving to the UK</div>
+          <h1>Move to the UK with confidence</h1>
+          <p class="subhead">A clearer, safer way to handle room checks, airport pickup, and move-in essentials.</p>
+          <p class="subhead-cn cn">专为赴英中国留学生打造的可信互助平台</p>
+          <div class="hero-note">Choose your role first, then explore the right support path.</div>
+
+          <div class="role-chooser">
+            <button class="role-card active" type="button" data-role="new">
+              <h3>I’m a New Student</h3>
+              <p>Find safer support before and after arriving in London.</p>
+              <span class="micro-cn cn">预约安心服务</span>
+            </button>
+            <button class="role-card" type="button" data-role="current">
+              <h3>I’m a Current Student</h3>
+              <p>Earn flexible side income by helping incoming students.</p>
+              <span class="micro-cn cn">入驻赚零花钱</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal visible">
+          <div class="preview-shell">
+            <div class="preview-card">
+              <div class="preview-top">
+                <div>
+                  <h3 id="preview-title">New student entry</h3>
+                  <p id="preview-copy">Choose your school, pick the support you need, and submit your room details or request.</p>
+                </div>
+                <div class="badge" id="preview-badge">London launch</div>
+              </div>
+
+              <div class="role-tabs">
+                <button class="role-tab active" type="button" data-view="new">New Student</button>
+                <button class="role-tab" type="button" data-view="current">Current Student</button>
+              </div>
+
+              <div class="field-grid" id="field-grid">
+                <div class="field">
+                  <strong>School</strong>
+                  <span>UCL · King’s · LSE · Imperial</span>
+                </div>
+                <div class="field">
+                  <strong>Service</strong>
+                  <span>Property Viewing &amp; Inspection</span>
+                </div>
+                <div class="field full">
+                  <strong>Room details</strong>
+                  <span>Paste the property link or upload room information for checking</span>
+                </div>
+              </div>
+
+              <div class="preview-actions">
+                <a class="btn btn-secondary" id="preview-btn-main" href="#cta">Find Support</a>
+                <a class="btn btn-primary" id="preview-btn-secondary" href="#services">Explore Services</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="problems">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="chip">Problems we solve</div>
+          <h2>What students usually worry about before and after moving</h2>
+          <p>U-Link is designed around real relocation pain points, not generic student lifestyle problems.</p>
+        </div>
+
+        <div class="problem-grid">
+          <article class="card problem-card reveal">
+            <div class="num">1</div>
+            <h3>“I can’t trust a room listing from abroad.”</h3>
+            <p>Students often have to decide from photos, short videos, or incomplete descriptions before they even land in the UK.</p>
+          </article>
+          <article class="card problem-card reveal">
+            <div class="num">2</div>
+            <h3>“I don’t want to arrive completely alone.”</h3>
+            <p>Airport arrival, luggage, transport, and first-day tasks can feel stressful when everything is unfamiliar.</p>
+          </article>
+          <article class="card problem-card reveal">
+            <div class="num">3</div>
+            <h3>“I need basic items quickly, but buying everything new is expensive.”</h3>
+            <p>Students need practical essentials fast, while useful second-hand items are often scattered across informal groups.</p>
+          </article>
+          <article class="card problem-card reveal">
+            <div class="num">4</div>
+            <h3>“Informal student groups don’t feel safe enough.”</h3>
+            <p>Peer help can be useful, but anonymous profiles, unclear pricing, and no protection make many transactions feel risky.</p>
+          </article>
+          <article class="card problem-card reveal">
+            <div class="num">5</div>
+            <h3>“I only need occasional local help, not a full agency service.”</h3>
+            <p>Many tasks are small but important. Students want flexible, student-to-student support without heavy fees.</p>
+          </article>
+          <article class="card problem-card reveal">
+            <div class="num">6</div>
+            <h3>“I have time or items to offer, but no structured way to do it.”</h3>
+            <p>Current students may want side income or a simple way to resell essentials, but existing channels are fragmented and inefficient.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="chip">Core services</div>
+          <h2>Everything students need for the first stage of moving</h2>
+          <p>One product, one relocation journey, and three services that solve the biggest early problems.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="card service-card featured reveal">
+            <div class="service-hero">
+              <div class="tag">Core entry service</div>
+              <h3>Property Viewing &amp; Inspection</h3>
+              <p>For students who need to check a room before paying from abroad.</p>
+              <div class="service-visual" aria-hidden="true">
+                <div class="line medium"></div>
+                <div class="line short"></div>
+                <div class="line tiny"></div>
+              </div>
+            </div>
+            <div class="service-body">
+              <p>Book a verified current student to visit a property, send visual evidence, and give a clearer picture before you commit.</p>
+              <ul class="service-list">
+                <li>Video walkthrough and evidence upload.</li>
+                <li>Checklist-based inspection of the room and surroundings.</li>
+                <li>Protected payment and clearer completion confirmation.</li>
+              </ul>
+              <div class="service-actions">
+                <a class="btn btn-primary" href="#cta">Book a Viewing</a>
+                <span class="micro-cn cn">核心服务：代看房 / 验房</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card service-card compact compact-one reveal">
+            <div class="media-thumb" aria-hidden="true">
+              <svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg">
+                <rect width="360" height="180" rx="24" fill="#EEF3FF"/>
+                <rect x="42" y="34" width="276" height="112" rx="22" fill="#FFFFFF" stroke="#D6DDF0"/>
+                <circle cx="88" cy="88" r="18" fill="#D7E3FF"/>
+                <path d="M134 72h112" stroke="#2148A0" stroke-width="10" stroke-linecap="round"/>
+                <path d="M134 98h84" stroke="#8AA1E6" stroke-width="8" stroke-linecap="round"/>
+                <rect x="258" y="60" width="36" height="36" rx="12" fill="#2148A0"/>
+                <path d="M270 78h12" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M276 72v12" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Airport Pickup &amp; Onboarding</h3>
+            <p>Practical first-day support for arrival, luggage, and simple settling-in help when everything still feels unfamiliar.</p>
+            <div class="service-actions" style="margin-top:18px;">
+              <a class="btn btn-secondary" href="#cta">See Arrival Support</a>
+              <span class="micro-cn cn">接机陪同</span>
+            </div>
+          </article>
+
+          <article class="card service-card compact compact-two reveal">
+            <div class="media-thumb" aria-hidden="true">
+              <svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg">
+                <rect width="360" height="180" rx="24" fill="#EEF3FF"/>
+                <rect x="40" y="44" width="110" height="92" rx="20" fill="#FFFFFF" stroke="#D6DDF0"/>
+                <rect x="172" y="54" width="148" height="76" rx="20" fill="#FFFFFF" stroke="#D6DDF0"/>
+                <rect x="72" y="74" width="46" height="28" rx="10" fill="#22489F"/>
+                <path d="M62 136h66" stroke="#8AA1E6" stroke-width="7" stroke-linecap="round"/>
+                <rect x="198" y="74" width="48" height="32" rx="10" fill="#D8E3FF"/>
+                <path d="M258 74h34" stroke="#2148A0" stroke-width="7" stroke-linecap="round"/>
+                <path d="M258 96h46" stroke="#8AA1E6" stroke-width="6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Second-Hand Essentials</h3>
+            <p>Affordable basics for new students, and a simple way for current students to resell useful items before moving out.</p>
+            <div class="service-actions" style="margin-top:18px;">
+              <a class="btn btn-secondary" href="#cta">Browse Essentials</a>
+              <span class="micro-cn cn">二手家具家电循环</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="trust">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="chip">Trust &amp; safety</div>
+          <h2>Built to feel safer than informal student groups</h2>
+          <p>Clear identity, clearer evidence, and safer payment logic are what make the platform credible.</p>
+        </div>
+
+        <div class="trust-grid">
+          <article class="card trust-card reveal">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"></path><path d="M9 12l2 2 4-4"></path></svg>
+            </div>
+            <h3>Verified student identity</h3>
+            <p>Student ID or university-linked verification before users can offer or request services.</p>
+            <span class="note">Identity-first onboarding</span>
+          </article>
+          <article class="card trust-card reveal">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 12h16"></path><path d="M12 4v16"></path><rect x="3" y="6" width="18" height="12" rx="2"></rect></svg>
+            </div>
+            <h3>Protected payment flow</h3>
+            <p>Escrow-style logic keeps payment safer until service completion is confirmed.</p>
+            <span class="note">Safer peer-to-peer transactions</span>
+          </article>
+          <article class="card trust-card reveal">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24"><path d="M8 6h8"></path><path d="M8 12h8"></path><path d="M8 18h5"></path><rect x="4" y="3" width="16" height="18" rx="2"></rect></svg>
+            </div>
+            <h3>Evidence-based delivery</h3>
+            <p>Room viewing and peer services include clear evidence uploads and service records.</p>
+            <span class="note">Supports transparency and disputes</span>
+          </article>
+          <article class="card trust-card reveal">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24"><path d="M8 12h8"></path><path d="M12 8v8"></path><circle cx="12" cy="12" r="9"></circle></svg>
+            </div>
+            <h3>Two-way ratings</h3>
+            <p>Both sides rate the experience after completion to make future choices easier and safer.</p>
+            <span class="note">Trust through visible behaviour</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section flow-strip" id="flow">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="chip">How it works</div>
+          <h2>Simple enough to use, structured enough to trust</h2>
+          <p>One clean flow from role selection to protected completion.</p>
+        </div>
+
+        <div class="flow-line">
+          <article class="flow-step reveal">
+            <div class="step-num">1</div>
+            <h3>Choose your role</h3>
+            <p>Start as a new student who needs support or a current student who wants to help.</p>
+          </article>
+          <article class="flow-step reveal">
+            <div class="step-num">2</div>
+            <h3>Verify identity</h3>
+            <p>Student proof and school-linked information create the first trust layer.</p>
+          </article>
+          <article class="flow-step reveal">
+            <div class="step-num">3</div>
+            <h3>Select the service</h3>
+            <p>Room viewing, airport pickup, or second-hand essentials — all tied to the same relocation timeline.</p>
+          </article>
+          <article class="flow-step reveal">
+            <div class="step-num">4</div>
+            <h3>Pay with protection</h3>
+            <p>Funds stay protected until completion is confirmed through evidence and clearer service records.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="chip">FAQ</div>
+          <h2>Questions users ask before they click</h2>
+          <p>Quick answers to the biggest trust and process concerns.</p>
+        </div>
+
+        <div class="accordion reveal visible">
+          <div class="faq-item open">
+            <button class="faq-btn" type="button">
+              <strong>How are helpers verified?</strong>
+              <span>+</span>
+            </button>
+            <div class="faq-body">
+              <p>Helpers are expected to complete student verification first, including school-linked information and profile-level trust signals before service activity begins.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-btn" type="button">
+              <strong>How does payment stay safe?</strong>
+              <span>+</span>
+            </button>
+            <div class="faq-body">
+              <p>U-Link is designed around a protected payment flow so funds are not released before the task is confirmed as complete.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-btn" type="button">
+              <strong>What happens after I choose my role?</strong>
+              <span>+</span>
+            </button>
+            <div class="faq-body">
+              <p>New students move into service selection and matching, while current students move into identity verification, offer setup, and helper onboarding.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-band" id="cta">
+      <div class="container cta-inner reveal visible">
+        <h2>Join U-Link</h2>
+        <p>One clearer, safer way for Chinese students to settle into life in the UK.</p>
+        <span class="cn">让留学更安心，让互助更简单</span>
+        <div class="cta-buttons">
+          <a class="btn btn-secondary" href="#top">I’m a New Student</a>
+          <a class="btn btn-primary" href="#top">I’m a Current Student</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand">
+            <span class="brand-en">U-Link</span>
+            <span class="brand-cn cn">留联</span>
+          </div>
+          <p>Student relocation support platform for Chinese students moving to the UK.</p>
+        </div>
+        <div class="footer-col footer-links">
+          <strong>Explore</strong>
+          <a href="#top">About</a>
+          <a href="#services">Services</a>
+          <a href="#trust">Trust &amp; Safety</a>
+          <a href="#faq">Contact</a>
+          <a href="#faq">Privacy Policy</a>
+          <a href="#faq">Terms</a>
+        </div>
+        <div class="footer-col">
+          <strong>Product note</strong>
+          <p>English-first interface, bilingual brand identity, and a future language switch for real product rollout.</p>
+        </div>
+      </div>
+      <div class="footer-legal">Copyright © 2026 U-Link. Landing page concept preview.</div>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal:not(.visible)').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.querySelector('.faq-btn').addEventListener('click', () => {
+        item.classList.toggle('open');
+      });
+    });
+
+    const roleCards = document.querySelectorAll('.role-card');
+    const roleTabs = document.querySelectorAll('.role-tab');
+    const previewTitle = document.getElementById('preview-title');
+    const previewCopy = document.getElementById('preview-copy');
+    const previewBadge = document.getElementById('preview-badge');
+    const fieldGrid = document.getElementById('field-grid');
+    const previewBtnMain = document.getElementById('preview-btn-main');
+    const previewBtnSecondary = document.getElementById('preview-btn-secondary');
+
+    const views = {
+      new: {
+        title: 'New student entry',
+        copy: 'Choose your school, pick the support you need, and submit your room details or request.',
+        badge: 'London launch',
+        fields: `
+          <div class="field"><strong>School</strong><span>UCL · King’s · LSE · Imperial</span></div>
+          <div class="field"><strong>Service</strong><span>Property Viewing &amp; Inspection</span></div>
+          <div class="field full"><strong>Room details</strong><span>Paste the property link or upload room information for checking</span></div>
+        `,
+        main: 'Find Support',
+        secondary: 'Explore Services'
+      },
+      current: {
+        title: 'Current student entry',
+        copy: 'Set your school, choose what you can offer, and create a trusted helper profile with availability.',
+        badge: 'Helper onboarding',
+        fields: `
+          <div class="field"><strong>School</strong><span>UCL · King’s · LSE · Imperial</span></div>
+          <div class="field"><strong>Offer</strong><span>Viewing · Pickup · Essentials</span></div>
+          <div class="field full"><strong>Availability</strong><span>Weekends, evenings, or move-out season item listings</span></div>
+        `,
+        main: 'Become a Helper',
+        secondary: 'See Services'
+      }
+    };
+
+    function setView(key) {
+      roleCards.forEach(card => card.classList.toggle('active', card.dataset.role === key));
+      roleTabs.forEach(tab => tab.classList.toggle('active', tab.dataset.view === key));
+      previewTitle.textContent = views[key].title;
+      previewCopy.textContent = views[key].copy;
+      previewBadge.textContent = views[key].badge;
+      fieldGrid.innerHTML = views[key].fields;
+      previewBtnMain.textContent = views[key].main;
+      previewBtnSecondary.textContent = views[key].secondary;
+    }
+
+    roleCards.forEach(card => card.addEventListener('click', () => setView(card.dataset.role)));
+    roleTabs.forEach(tab => tab.addEventListener('click', () => setView(tab.dataset.view)));
+  </script>
+</body>
+</html>
